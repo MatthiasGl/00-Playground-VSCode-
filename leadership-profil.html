@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mein Leadership-Profil</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #09090f;
+      --surface:   #111118;
+      --surface2:  #18181f;
+      --surface3:  #1f1f28;
+      --border:    #25252f;
+      --border2:   #2e2e3a;
+      --accent:    #5468ff;
+      --accent-lo: rgba(84,104,255,.12);
+      --text:      #dddde8;
+      --text-dim:  #6b6b82;
+      --text-mid:  #9999b0;
+      --red:       #e05252;
+      --red-lo:    rgba(224,82,82,.12);
+      --amber:     #d4a017;
+      --amber-lo:  rgba(212,160,23,.12);
+      --green:     #3eb87a;
+      --green-lo:  rgba(62,184,122,.12);
+      --radius:    10px;
+    }
+
+    html { font-size: 15px; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, 'Inter', 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    /* ── Header ─────────────────────────────── */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9,9,15,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      height: 56px;
+    }
+
+    .brand {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .brand b { color: var(--accent); }
+
+    .nav {
+      display: flex;
+      gap: 2px;
+    }
+
+    .nav-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text-dim);
+      background: transparent;
+      border: 1px solid transparent;
+      transition: color .15s, background .15s, border-color .15s;
+      user-select: none;
+    }
+
+    .nav-btn:hover { color: var(--text); }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: var(--accent-lo);
+      border-color: rgba(84,104,255,.35);
+    }
+
+    /* ── Layout ──────────────────────────────── */
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 44px 20px 80px;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .screen-head { margin-bottom: 36px; }
+
+    .screen-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      margin-bottom: 6px;
+    }
+
+    .screen-sub {
+      font-size: 13.5px;
+      color: var(--text-mid);
+      max-width: 520px;
+    }
+
+    /* ── Cards ───────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 12px;
+    }
+
+    /* ── Screen 1 – Bewertung ────────────────── */
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 22px;
+    }
+
+    .role-num {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      color: var(--text-dim);
+      margin-bottom: 3px;
+    }
+
+    .role-name {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .role-desc {
+      font-size: 12.5px;
+      color: var(--text-mid);
+      margin-top: 1px;
+    }
+
+    .role-score-display {
+      font-size: 38px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      min-width: 52px;
+      text-align: right;
+      transition: color .2s;
+    }
+
+    .slider-minmax {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+
+    input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      box-shadow: 0 0 0 3px rgba(84,104,255,.25);
+      transition: box-shadow .15s;
+    }
+
+    input[type=range]::-webkit-slider-thumb:hover {
+      box-shadow: 0 0 0 5px rgba(84,104,255,.3);
+    }
+
+    input[type=range]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 0 0 3px rgba(84,104,255,.25);
+    }
+
+    .blind-section { margin-top: 18px; }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 7px;
+    }
+
+    textarea {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 13px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      resize: vertical;
+      min-height: 78px;
+      outline: none;
+      transition: border-color .15s;
+      line-height: 1.5;
+    }
+
+    textarea:focus { border-color: var(--accent); }
+
+    textarea::placeholder { color: var(--text-dim); }
+
+    /* ── Buttons ─────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: opacity .15s, transform .15s, background .15s;
+      font-family: inherit;
+    }
+
+    .btn:active { transform: scale(.97); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover { opacity: .88; }
+
+    .btn-ghost {
+      background: var(--surface2);
+      color: var(--text-mid);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border2);
+      color: var(--text);
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 32px;
+    }
+
+    /* ── Screen 2 – Profil ───────────────────── */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .kpi-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 7px;
+    }
+
+    .kpi-name {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-mid);
+    }
+
+    .radar-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    canvas { max-width: 100%; display: block; }
+
+    .bars-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .bar-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+    }
+
+    .bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 9px;
+    }
+
+    .bar-role-name {
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .bar-role-desc {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      margin-left: 6px;
+    }
+
+    .bar-score {
+      font-size: 13.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-track {
+      height: 5px;
+      background: var(--surface3);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width .6s cubic-bezier(.22,1,.36,1);
+    }
+
+    /* ── Screen 3 – Aktionsplan ──────────────── */
+    .action-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 12px;
+    }
+
+    .action-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      font-size: 16px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .action-role-name {
+      font-size: 15.5px;
+      font-weight: 600;
+    }
+
+    .action-role-desc {
+      font-size: 12px;
+      color: var(--text-mid);
+      margin-top: 2px;
+    }
+
+    .question-box {
+      background: var(--surface2);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 15px 16px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .all-ok {
+      text-align: center;
+      padding: 72px 24px;
+      color: var(--text-mid);
+    }
+
+    .all-ok .check {
+      font-size: 44px;
+      margin-bottom: 18px;
+    }
+
+    .all-ok h3 {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    /* ── Color helpers ───────────────────────── */
+    .c-red   { color: var(--red); }
+    .c-amber { color: var(--amber); }
+    .c-green { color: var(--green); }
+    .bg-red   { background: var(--red-lo);   color: var(--red); }
+    .bg-amber { background: var(--amber-lo); color: var(--amber); }
+    .bg-green { background: var(--green-lo); color: var(--green); }
+
+    /* ── Print ───────────────────────────────── */
+    @media print {
+      body { background: #fff; color: #111; }
+
+      .header { display: none; }
+
+      .screen { display: block !important; break-after: page; }
+      .screen:last-child { break-after: avoid; }
+
+      .btn-row, .nav { display: none !important; }
+
+      .card, .action-card, .kpi-card, .bar-row, .radar-wrap {
+        background: #fff;
+        border: 1px solid #d0d0d8;
+        break-inside: avoid;
+      }
+
+      textarea {
+        background: #f8f8fa;
+        border: 1px solid #d0d0d8;
+        color: #111;
+      }
+
+      .screen-title { color: #111; }
+      .screen-sub { color: #555; }
+      .role-num, .role-desc, .field-label, .text-mid, .text-dim { color: #666; }
+
+      .question-box {
+        background: #f0f0ff;
+        border-left: 3px solid #5468ff;
+        color: #111;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="brand">Leadership<b>Profil</b> <span style="color:var(--text-dim);font-weight:400;letter-spacing:0">— Jachtchenko Methode</span></div>
+  <nav class="nav">
+    <button class="nav-btn active" id="tab1" onclick="nav(1)">01 Bewertung</button>
+    <button class="nav-btn"        id="tab2" onclick="nav(2)">02 Profil</button>
+    <button class="nav-btn"        id="tab3" onclick="nav(3)">03 Aktionsplan</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ── Screen 1 ─────────────────────────────── -->
+  <section class="screen active" id="s1">
+    <div class="screen-head">
+      <h1 class="screen-title">Selbstbewertung</h1>
+      <p class="screen-sub">Bewerte dich in jeder der 5 Führungsrollen ehrlich — so wie du aktuell wirklich bist, nicht wie du sein möchtest.</p>
+    </div>
+    <div id="role-cards"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="nav(2)">Profil anzeigen →</button>
+    </div>
+  </section>
+
+  <!-- ── Screen 2 ─────────────────────────────── -->
+  <section class="screen" id="s2">
+    <div class="screen-head">
+      <h1 class="screen-title">Dein Leadership-Profil</h1>
+      <p class="screen-sub">Eine ehrliche Standortbestimmung deiner Führungskompetenz nach den 5 Rollen.</p>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-label">Stärkste Rolle</div>
+        <div class="kpi-name" id="kpi-strong-name">—</div>
+        <div class="kpi-sub" id="kpi-strong-sub">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Größte Entwicklungsbaustelle</div>
+        <div class="kpi-name" id="kpi-weak-name">—</div>
+        <div class="kpi-sub" id="kpi-weak-sub">—</div>
+      </div>
+    </div>
+    <div class="radar-wrap">
+      <canvas id="radar" width="560" height="500"></canvas>
+    </div>
+    <div class="bars-list" id="bars"></div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="nav(1)">← Zurück</button>
+      <button class="btn btn-primary" onclick="nav(3)">Aktionsplan →</button>
+    </div>
+  </section>
+
+  <!-- ── Screen 3 ─────────────────────────────── -->
+  <section class="screen" id="s3">
+    <div class="screen-head">
+      <h1 class="screen-title">Aktionsplan</h1>
+      <p class="screen-sub">Für jede Rolle unter 7: eine Leitfrage, die zur nächsten konkreten Aktion führt. Schreib dein Commitment.</p>
+    </div>
+    <div id="action-cards"></div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="nav(2)">← Zurück</button>
+      <button class="btn btn-ghost" onclick="exportPDF()">PDF exportieren</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ─────────────────────────────────────────────────
+   DATA
+───────────────────────────────────────────────── */
+const ROLES = [
+  {
+    id: 'kommunikator',
+    name: 'Kommunikator',
+    desc: 'Charismatisch auftreten & überzeugen',
+    question: 'Welche eine konkrete Kommunikationssituation der nächsten Woche werde ich bewusst nutzen, um überzeugender aufzutreten — und was genau werde ich dabei anders machen als bisher?'
+  },
+  {
+    id: 'manager',
+    name: 'Manager',
+    desc: 'Effektiv & effizient arbeiten',
+    question: 'Welcher Prozess oder welche Routine in meinem Arbeitsalltag kostet die meiste Zeit ohne echten Mehrwert — und welchen konkreten ersten Schritt unternehme ich noch diese Woche, um das zu ändern?'
+  },
+  {
+    id: 'teamleader',
+    name: 'Team-Leader',
+    desc: 'Motivieren & delegieren',
+    question: 'Welche Aufgabe erledige ich gerade selbst, die ich delegieren könnte — an wen genau, bis wann, mit welchem klaren Ergebnis, und was braucht diese Person von mir, um sie erfolgreich abzuschließen?'
+  },
+  {
+    id: 'psychologe',
+    name: 'Psychologe',
+    desc: 'Empathisch & individuell führen',
+    question: 'Mit welchem Teammitglied führe ich in den nächsten 7 Tagen ein echtes 1:1-Gespräch — und welche eine offene Frage werde ich stellen, um seine Situation wirklich zu verstehen, ohne sofort Lösungen anzubieten?'
+  },
+  {
+    id: 'problemloeser',
+    name: 'Problemlöser',
+    desc: 'Konflikte managen & Veränderungen durchsetzen',
+    question: 'Welchen Konflikt, welches Problem oder welche Veränderung schiebe ich gerade vor mir her — und was ist der kleinste, konkreteste Schritt, den ich noch heute unternehmen kann, um es aktiv anzugehen?'
+  }
+];
+
+/* ─────────────────────────────────────────────────
+   STATE
+───────────────────────────────────────────────── */
+let state = {
+  scores:      [5, 5, 5, 5, 5],
+  blindSpots:  ['', '', '', '', ''],
+  commitments: ['', '', '', '', '']
+};
+
+function load() {
+  try {
+    const raw = localStorage.getItem('lp-v1');
+    if (raw) state = { ...state, ...JSON.parse(raw) };
+  } catch(_) {}
+}
+
+function save() {
+  localStorage.setItem('lp-v1', JSON.stringify(state));
+}
+
+/* ─────────────────────────────────────────────────
+   COLOR UTILS
+───────────────────────────────────────────────── */
+function scoreColor(s) {
+  if (s <= 4) return 'var(--red)';
+  if (s <= 7) return 'var(--amber)';
+  return 'var(--green)';
+}
+
+function scoreColorRaw(s) {
+  if (s <= 4) return '#e05252';
+  if (s <= 7) return '#d4a017';
+  return '#3eb87a';
+}
+
+function scoreBgClass(s) {
+  if (s <= 4) return 'bg-red';
+  if (s <= 7) return 'bg-amber';
+  return 'bg-green';
+}
+
+/* ─────────────────────────────────────────────────
+   SCREEN 1 — BUILD
+───────────────────────────────────────────────── */
+function buildS1() {
+  const wrap = document.getElementById('role-cards');
+  wrap.innerHTML = '';
+
+  ROLES.forEach((r, i) => {
+    const sc = state.scores[i];
+    const pct = ((sc - 1) / 9 * 100).toFixed(1);
+    const col = scoreColorRaw(sc);
+    const trackStyle = `background: linear-gradient(to right, ${col} 0%, ${col} ${pct}%, var(--surface3) ${pct}%, var(--surface3) 100%)`;
+
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.innerHTML = `
+      <div class="role-header">
+        <div>
+          <div class="role-num">0${i + 1}</div>
+          <div class="role-name">${r.name}</div>
+          <div class="role-desc">${r.desc}</div>
+        </div>
+        <div class="role-score-display" id="sd${i}" style="color:${col}">${sc}</div>
+      </div>
+      <div class="slider-minmax">
+        <span>1 — Kaum vorhanden</span>
+        <span>10 — Exzellent</span>
+      </div>
+      <input type="range" min="1" max="10" value="${sc}" id="sl${i}"
+             style="${trackStyle}"
+             oninput="onScore(${i},this.value)">
+      <div class="blind-section">
+        <div class="field-label">Mein größter blinder Fleck in dieser Rolle</div>
+        <textarea id="bs${i}" placeholder="Was übersehe ich hier? Wo stehe ich mir selbst im Weg?"
+                  oninput="onBlind(${i},this.value)">${escHtml(state.blindSpots[i])}</textarea>
+      </div>`;
+    wrap.appendChild(el);
+  });
+}
+
+function onScore(i, val) {
+  const v = +val;
+  state.scores[i] = v;
+  const col = scoreColorRaw(v);
+  const pct = ((v - 1) / 9 * 100).toFixed(1);
+  document.getElementById(`sd${i}`).textContent = v;
+  document.getElementById(`sd${i}`).style.color = col;
+  const sl = document.getElementById(`sl${i}`);
+  sl.style.background = `linear-gradient(to right, ${col} 0%, ${col} ${pct}%, var(--surface3) ${pct}%, var(--surface3) 100%)`;
+  save();
+}
+
+function onBlind(i, val) {
+  state.blindSpots[i] = val;
+  save();
+}
+
+/* ─────────────────────────────────────────────────
+   SCREEN 2 — BUILD
+───────────────────────────────────────────────── */
+function buildS2() {
+  const sc = state.scores;
+  const max = Math.max(...sc), min = Math.min(...sc);
+  const iMax = sc.indexOf(max), iMin = sc.indexOf(min);
+
+  // KPIs
+  const sn = document.getElementById('kpi-strong-name');
+  sn.textContent = ROLES[iMax].name;
+  sn.style.color = scoreColor(max);
+  document.getElementById('kpi-strong-sub').textContent = `${max}/10 — ${ROLES[iMax].desc}`;
+
+  const wn = document.getElementById('kpi-weak-name');
+  wn.textContent = ROLES[iMin].name;
+  wn.style.color = scoreColor(min);
+  document.getElementById('kpi-weak-sub').textContent = `${min}/10 — ${ROLES[iMin].desc}`;
+
+  drawRadar();
+  buildBars();
+}
+
+function buildBars() {
+  const wrap = document.getElementById('bars');
+  wrap.innerHTML = '';
+  ROLES.forEach((r, i) => {
+    const sc = state.scores[i];
+    const col = scoreColorRaw(sc);
+    const d = document.createElement('div');
+    d.className = 'bar-row';
+    d.innerHTML = `
+      <div class="bar-top">
+        <span class="bar-role-name">${r.name}<span class="bar-role-desc">— ${r.desc}</span></span>
+        <span class="bar-score" style="color:${col}">${sc}<span style="font-weight:400;color:var(--text-dim)">/10</span></span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${sc * 10}%;background:${col}"></div>
+      </div>`;
+    wrap.appendChild(d);
+  });
+}
+
+/* ─────────────────────────────────────────────────
+   RADAR CHART
+───────────────────────────────────────────────── */
+function drawRadar() {
+  const cvs = document.getElementById('radar');
+  const ctx = cvs.getContext('2d');
+  const W = cvs.width, H = cvs.height;
+  const cx = W / 2, cy = H / 2 + 14;
+  const R = 160;
+  const N = 5;
+  const vals = state.scores;
+
+  ctx.clearRect(0, 0, W, H);
+
+  /* grid rings */
+  for (let lvl = 2; lvl <= 10; lvl += 2) {
+    ctx.beginPath();
+    for (let i = 0; i < N; i++) {
+      const a = (i * TAU / N) - HALF_PI;
+      const rr = lvl / 10 * R;
+      const x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = lvl % 4 === 0
+      ? 'rgba(255,255,255,.09)' : 'rgba(255,255,255,.045)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    /* ring label */
+    const ly = cy + lvl / 10 * R * Math.sin(-HALF_PI);
+    ctx.fillStyle = 'rgba(255,255,255,.2)';
+    ctx.font = '10px system-ui';
+    ctx.textAlign = 'right';
+    ctx.fillText(lvl, cx - 6, ly + 3.5);
+  }
+
+  /* axes */
+  for (let i = 0; i < N; i++) {
+    const a = (i * TAU / N) - HALF_PI;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + R * Math.cos(a), cy + R * Math.sin(a));
+    ctx.strokeStyle = 'rgba(255,255,255,.1)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  /* data polygon fill */
+  ctx.beginPath();
+  for (let i = 0; i < N; i++) {
+    const a = (i * TAU / N) - HALF_PI;
+    const frac = vals[i] / 10;
+    const x = cx + R * frac * Math.cos(a), y = cy + R * frac * Math.sin(a);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(84,104,255,.1)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(84,104,255,.65)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  /* data points */
+  for (let i = 0; i < N; i++) {
+    const a = (i * TAU / N) - HALF_PI;
+    const frac = vals[i] / 10;
+    const x = cx + R * frac * Math.cos(a), y = cy + R * frac * Math.sin(a);
+    ctx.beginPath();
+    ctx.arc(x, y, 5, 0, TAU);
+    ctx.fillStyle = scoreColorRaw(vals[i]);
+    ctx.fill();
+    ctx.strokeStyle = '#09090f';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  /* labels */
+  const LABEL_R = R + 44;
+  ctx.font = '13px -apple-system, system-ui, sans-serif';
+  for (let i = 0; i < N; i++) {
+    const a = (i * TAU / N) - HALF_PI;
+    const lx = cx + LABEL_R * Math.cos(a);
+    const ly = cy + LABEL_R * Math.sin(a);
+    const cos = Math.cos(a);
+    if (Math.abs(cos) < .15)    ctx.textAlign = 'center';
+    else if (cos > 0)           ctx.textAlign = 'left';
+    else                        ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(221,221,232,.88)';
+    ctx.fillText(ROLES[i].name, lx, ly);
+    ctx.fillStyle = scoreColorRaw(vals[i]);
+    ctx.font = 'bold 13px -apple-system, system-ui, sans-serif';
+    ctx.fillText(vals[i], lx, ly + 16);
+    ctx.font = '13px -apple-system, system-ui, sans-serif';
+  }
+}
+
+const TAU = Math.PI * 2;
+const HALF_PI = Math.PI / 2;
+
+/* ─────────────────────────────────────────────────
+   SCREEN 3 — BUILD
+───────────────────────────────────────────────── */
+function buildS3() {
+  const wrap = document.getElementById('action-cards');
+  wrap.innerHTML = '';
+
+  const weak = ROLES.filter((_, i) => state.scores[i] < 7);
+
+  if (weak.length === 0) {
+    wrap.innerHTML = `
+      <div class="all-ok">
+        <div class="check">◆</div>
+        <h3>Starkes Gesamtprofil</h3>
+        <p>Alle Rollen liegen bei 7 oder höher. Halte dieses Niveau und identifiziere, welche Rolle als nächstes auf 10 gebracht werden kann.</p>
+      </div>`;
+    return;
+  }
+
+  ROLES.forEach((r, i) => {
+    if (state.scores[i] >= 7) return;
+    const sc = state.scores[i];
+    const bgCls = scoreBgClass(sc);
+    const el = document.createElement('div');
+    el.className = 'action-card';
+    el.innerHTML = `
+      <div class="action-head">
+        <div class="badge ${bgCls}">${sc}</div>
+        <div>
+          <div class="action-role-name">${r.name}</div>
+          <div class="action-role-desc">${r.desc}</div>
+        </div>
+      </div>
+      <div class="question-box">${r.question}</div>
+      <div class="field-label">Mein konkretes Commitment</div>
+      <textarea id="cm${i}" placeholder="Konkret, messbar, terminiert: Was tue ich wann?"
+                oninput="onCommit(${i},this.value)">${escHtml(state.commitments[i])}</textarea>`;
+    wrap.appendChild(el);
+  });
+}
+
+function onCommit(i, val) {
+  state.commitments[i] = val;
+  save();
+}
+
+/* ─────────────────────────────────────────────────
+   NAVIGATION
+───────────────────────────────────────────────── */
+function nav(n) {
+  [1, 2, 3].forEach(k => {
+    document.getElementById(`s${k}`).classList.toggle('active', k === n);
+    document.getElementById(`tab${k}`).classList.toggle('active', k === n);
+  });
+  if (n === 2) buildS2();
+  if (n === 3) buildS3();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ─────────────────────────────────────────────────
+   EXPORT
+───────────────────────────────────────────────── */
+function exportPDF() {
+  window.print();
+}
+
+/* ─────────────────────────────────────────────────
+   UTILS
+───────────────────────────────────────────────── */
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ─────────────────────────────────────────────────
+   INIT
+───────────────────────────────────────────────── */
+load();
+buildS1();
+</script>
+</body>
+</html>
